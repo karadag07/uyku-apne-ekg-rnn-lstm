@@ -135,7 +135,7 @@ Veri keşfi: `kesif_ekg_1dk.png`, `kesif_gece_kalp_hizi.png`, `kesif_model_girdi
 
 ```bash
 py -3.13 -m venv .venv && .venv\Scripts\activate      # Linux/Colab: python -m venv .venv
-pip install -r requirements.txt
+pip install wfdb numpy scipy pandas scikit-learn tensorflow matplotlib seaborn pyyaml ipykernel
 python src/download.py      # 35 kayıt -> data/raw (~200 MB)
 python src/preprocess.py    # -> data/processed/*.npz
 python src/dataset.py       # -> results/metrics/split.json

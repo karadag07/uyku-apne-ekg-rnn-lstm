@@ -12,3 +12,8 @@ __pycache__/
 *.keras
 results/models/
 results/trial/
+
+# Yerel notlar (repoya girmez)
+CLAUDE.md
+requirements.txt
+sunum_notlari.md
