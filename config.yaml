@@ -1,0 +1,62 @@
+# Tüm proje ayarları burada. Kod sabit sayı içermez, buradan okur.
+
+data:
+  db_name: apnea-ecg          # PhysioNet veritabanı adı
+  raw_dir: data/raw
+  processed_dir: data/processed
+  fs: 100                     # EKG örnekleme frekansı (Hz)
+  # Sadece dakikalık apne etiketi (.apn) olan 35 öğrenme kaydı
+  records:
+    a: [a01, a02, a03, a04, a05, a06, a07, a08, a09, a10,
+        a11, a12, a13, a14, a15, a16, a17, a18, a19, a20]
+    b: [b01, b02, b03, b04, b05]
+    c: [c01, c02, c03, c04, c05, c06, c07, c08, c09, c10]
+
+preprocess:
+  rr_min: 0.3                 # s, altı fizyolojik değil
+  rr_max: 2.0                 # s, üstü fizyolojik değil
+  median_kernel: 5            # atış sayısı, tek olmalı
+  r_search_ms: 50             # R genliği için .qrs konumu çevresinde arama yarıçapı
+  context_min: 2              # hedef dakikanın önü/arkası (toplam 2*2+1 = 5 dk)
+  resample_hz: 1              # yeniden örnekleme frekansı
+  window_len: 300             # = (2*context_min+1) * 60 * resample_hz
+  min_beats_per_min: 30       # pencerede dakika başına en az geçerli atış
+  max_gap_s: 10               # pencerede geçerli atışlar arası en uzun izinli boşluk (s)
+
+split:
+  split_seed: 42
+  n_train: 23
+  n_val: 5
+  n_test: 7
+
+model:
+  units: 64
+  dropout: 0.3
+  dense_units: 32
+
+train:
+  optimizer: adam
+  lr: 0.001
+  batch_size: 64
+  max_epochs: 50
+  patience: 7
+  monitor: val_loss
+  class_weight: balanced
+
+seeds: [0, 1, 2]
+
+# Normalizasyon: train = istatistikler yalnızca eğitim kümesinden (ana deney)
+#                kayit = her kayıt kendi (etiketsiz) istatistiğiyle z-score (ek deney)
+# Komut satırında --norm ile değiştirilebilir. 'kayit' sonuçları results/kayit_norm/ altına yazılır.
+normalization: train
+
+# Model girdisi öznitelikleri (X'in sütun sırası: rr, amp).
+# rr_amp = RR + R-genliği (ana deney), rr = sadece RR (ek deney).
+# Komut satırında --feat ile değiştirilebilir. Ek deneyler results/<norm>_norm_sadece_rr/ altına yazılır.
+features: rr_amp
+
+results:
+  figures_dir: results/figures
+  metrics_dir: results/metrics
+  models_dir: results/models
+  dpi: 300

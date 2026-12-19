@@ -1,0 +1,14 @@
+# Veri (PhysioNet'ten yeniden indirilebilir / üretilebilir)
+data/raw/
+data/processed/
+
+# Ortam
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Eğitilmiş modeller (büyük dosyalar)
+*.keras
+results/models/
+results/trial/
