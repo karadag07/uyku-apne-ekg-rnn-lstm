@@ -21,3 +21,6 @@ sunum_notlari.md
 
 # Sağlamlık çalışması ham logları (büyük ve gürültülü; süreler ve metrikler runs.csv'de)
 results/saglamlik/**/log*.txt
+
+# Kişisel çalışma notları ve ekran görüntüleri
+notlar/

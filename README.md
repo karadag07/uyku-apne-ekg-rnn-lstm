@@ -129,6 +129,8 @@ iki deney (**v1**: normalizasyon eğitimden, **v2**: kayıt bazında normalizasy
 | Kesinlik | 0.469 ± 0.071 | 0.498 ± 0.074 | 0.450 ± 0.075 | **0.611 ± 0.112** |
 | F1 | 0.520 ± 0.128 | 0.574 ± 0.065 | 0.386 ± 0.125 | **0.648 ± 0.070** |
 
+![Sağlamlık: ROC-AUC üç aşamada](results/figures/saglamlik_auc_asamalar.png)
+
 **Yorum.**
 - **v2'de LSTM, RNN'den tutarlı biçimde iyi:** CV'de AUC farkı +0.188 ve LSTM 5 fold'un 5'inde önde;
   10 seed'de +0.164 (10 seed'in 9'unda önde). Bu, kaybolan gradyan açıklamasıyla uyumlu.
@@ -155,6 +157,8 @@ Apne sonunda kalp belirgin yavaşlayabildiği (bradikardi) için 2 s sınırın�
 | 5-fold CV, 3 s | 0.647 ± 0.152 | 0.701 ± 0.149 | 0.623 ± 0.062 | 0.769 ± 0.088 |
 | 10 seed, 2 s | 0.686 ± 0.108 | 0.738 ± 0.059 | 0.635 ± 0.058 | 0.799 ± 0.081 |
 | 10 seed, 3 s | 0.744 ± 0.080 | 0.738 ± 0.090 | 0.614 ± 0.051 | 0.803 ± 0.053 |
+
+![RR üst sınırı 2 s ve 3 s, 5-fold CV](results/figures/rr_2s_3s_cv_auc.png)
 
 - **2 s ile 3 s arasında AUC farkı gösterilemedi:** 8 eşleştirilmiş AUC karşılaştırmasında en küçük p = 0.229.
   Bu "eşitler" demek değil; bu veriyle bir farkı ayırt edemiyoruz demek.
@@ -216,7 +220,8 @@ Veri keşfi: `kesif_ekg_1dk.png`, `kesif_gece_kalp_hizi.png`, `kesif_model_girdi
 6. **Sağlamlık** (`src/saglamlik.py`): 10 seed ve 5-fold kişi bazlı CV; her eğitimin metrikleri, seed'i, fold'u,
    test kayıtları ve süresi `results/saglamlik/<çalışma>/rr<sınır>/runs.csv`'ye yazılır. Kesilirse kaldığı yerden devam eder.
    `src/dongu.py` her eğitimi ayrı bir süreçte çalıştırır (az RAM'li makinede bellek birikmesini önler).
-   `src/rapor_html.py` tüm karşılaştırmayı `results/rr_esik_karsilastirma.html`'e yazar.
+   `src/rapor_html.py` tüm karşılaştırmayı `results/rr_esik_karsilastirma.html`'e, `src/sekil_saglamlik.py`
+   iki özet grafiği `results/figures/`'a yazar.
 
 ## Çalıştırma
 
@@ -232,6 +237,7 @@ python src/evaluate.py      # -> results/metrics/*.csv, results/figures/*.png
 python src/dongu.py seed10  # 10 seed (rr 2 s ve 3 s, v1 ve v2) -> results/saglamlik/seed10/
 python src/dongu.py cv      # 5-fold CV -> results/saglamlik/cv/   (tek süreçte: python src/saglamlik.py --calisma cv)
 python src/rapor_html.py    # -> results/rr_esik_karsilastirma.html
+python src/sekil_saglamlik.py  # -> results/figures/saglamlik_auc_asamalar.png, rr_2s_3s_cv_auc.png
 ```
 
 - Tüm ayarlar `config.yaml`'da. Yollar proje köküne göre çözülüyor.
@@ -280,7 +286,7 @@ python src/rapor_html.py    # -> results/rr_esik_karsilastirma.html
 config.yaml              tüm ayarlar
 src/utils.py records.py  ortak yardımcılar, kayıt okuma
 src/download.py preprocess.py dataset.py models.py train.py evaluate.py compare.py
-src/saglamlik.py dongu.py rapor_html.py   10 seed, 5-fold CV, HTML rapor
+src/saglamlik.py dongu.py rapor_html.py sekil_saglamlik.py   10 seed, 5-fold CV, HTML rapor, sunum grafikleri
 notebooks/explore.ipynb  veri keşfi
 results/metrics/         split.json, preprocess_report.csv, train_runs.csv, history_*.csv,
                          per_seed.csv, summary.csv, per_record.csv, normalizasyon_*.csv
