@@ -14,7 +14,7 @@ data:
 
 preprocess:
   rr_min: 0.3                 # s, altı fizyolojik değil
-  rr_max: 2.0                 # s, üstü fizyolojik değil
+  rr_max: 2.0                 # s, üstü fizyolojik değil (3.0 ek deney: results/ek_deney_rr3)
   median_kernel: 5            # atış sayısı, tek olmalı
   r_search_ms: 50             # R genliği için .qrs konumu çevresinde arama yarıçapı
   context_min: 2              # hedef dakikanın önü/arkası (toplam 2*2+1 = 5 dk)

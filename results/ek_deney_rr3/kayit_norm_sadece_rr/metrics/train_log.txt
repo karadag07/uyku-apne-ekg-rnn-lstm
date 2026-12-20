@@ -1,0 +1,167 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797601739.693379   12448 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797601742.423355   12448 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+WARNING:tensorflow:TensorFlow GPU support is not available on native Windows for TensorFlow >= 2.11. Even if CUDA/cuDNN are installed, GPU will not be used. Please use WSL2 or the TensorFlow-DirectML plugin.
+I0000 00:00:1797601744.777147   12448 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: SSE3 SSE4.1 SSE4.2 AVX AVX2 FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+GPU yok, CPU kullanýlýyor
+Normalizasyon: kayit | öznitelik: rr | çýktýlar: C:\Users\Karadag\Desktop\uyku apne tespiti\results\kayit_norm_sadece_rr\metrics
+Ortak hiperparametreler (RNN ve LSTM için birebir ayný): {"units": 64, "dropout": 0.3, "dense_units": 32, "optimizer": "adam", "lr": 0.001, "batch_size": 64, "max_epochs": 50, "patience": 7, "monitor": "val_loss", "class_weight": "balanced", "window_len": 300, "normalization": "kayit", "features": "rr"}
+Sýnýf aðýrlýklarý: {0: 0.8461962513781698, 1: 1.2221337579617835}
+
+=== rnn_s0 | parametre: 14,593 ===
+Epoch 1/50
+168/168 - 11s - 66ms/step - acc: 0.5756 - auc: 0.6053 - loss: 0.6847 - val_acc: 0.6812 - val_auc: 0.6903 - val_loss: 0.6227
+Epoch 2/50
+168/168 - 9s - 53ms/step - acc: 0.5454 - auc: 0.5757 - loss: 0.6883 - val_acc: 0.6943 - val_auc: 0.6929 - val_loss: 0.6132
+Epoch 3/50
+168/168 - 9s - 51ms/step - acc: 0.6318 - auc: 0.6649 - loss: 0.6523 - val_acc: 0.5525 - val_auc: 0.6326 - val_loss: 0.6891
+Epoch 4/50
+168/168 - 9s - 56ms/step - acc: 0.5351 - auc: 0.5491 - loss: 0.6947 - val_acc: 0.6105 - val_auc: 0.6284 - val_loss: 0.6677
+Epoch 5/50
+168/168 - 9s - 55ms/step - acc: 0.5336 - auc: 0.5535 - loss: 0.6922 - val_acc: 0.4771 - val_auc: 0.5395 - val_loss: 0.7375
+Epoch 6/50
+168/168 - 9s - 53ms/step - acc: 0.5322 - auc: 0.5504 - loss: 0.6918 - val_acc: 0.6257 - val_auc: 0.5956 - val_loss: 0.6543
+Epoch 7/50
+168/168 - 9s - 52ms/step - acc: 0.5475 - auc: 0.5700 - loss: 0.6865 - val_acc: 0.5563 - val_auc: 0.5764 - val_loss: 0.6835
+Epoch 8/50
+168/168 - 9s - 52ms/step - acc: 0.5513 - auc: 0.5723 - loss: 0.6865 - val_acc: 0.6067 - val_auc: 0.6112 - val_loss: 0.6613
+Epoch 9/50
+168/168 - 9s - 54ms/step - acc: 0.5547 - auc: 0.5860 - loss: 0.6823 - val_acc: 0.5648 - val_auc: 0.6052 - val_loss: 0.6910
+Epoch 9: early stopping
+Restoring model weights from the end of the best epoch: 2.
+--> rnn_s0: 9 epoch, 82.7 s (9.2 s/epoch), en iyi epoch 2
+
+=== rnn_s1 | parametre: 14,593 ===
+Epoch 1/50
+168/168 - 11s - 68ms/step - acc: 0.5904 - auc: 0.6097 - loss: 0.6806 - val_acc: 0.6486 - val_auc: 0.7078 - val_loss: 0.6293
+Epoch 2/50
+168/168 - 9s - 55ms/step - acc: 0.6242 - auc: 0.6559 - loss: 0.6596 - val_acc: 0.5390 - val_auc: 0.6320 - val_loss: 0.7096
+Epoch 3/50
+168/168 - 9s - 54ms/step - acc: 0.6249 - auc: 0.6588 - loss: 0.6565 - val_acc: 0.5436 - val_auc: 0.6032 - val_loss: 0.6952
+Epoch 4/50
+168/168 - 9s - 55ms/step - acc: 0.5350 - auc: 0.5449 - loss: 0.6991 - val_acc: 0.5660 - val_auc: 0.5737 - val_loss: 0.6926
+Epoch 5/50
+168/168 - 9s - 55ms/step - acc: 0.5459 - auc: 0.5560 - loss: 0.6942 - val_acc: 0.5902 - val_auc: 0.5868 - val_loss: 0.6720
+Epoch 6/50
+168/168 - 9s - 55ms/step - acc: 0.5452 - auc: 0.5622 - loss: 0.6922 - val_acc: 0.5648 - val_auc: 0.5922 - val_loss: 0.6907
+Epoch 7/50
+168/168 - 9s - 55ms/step - acc: 0.5472 - auc: 0.5705 - loss: 0.6883 - val_acc: 0.5241 - val_auc: 0.5795 - val_loss: 0.6997
+Epoch 8/50
+168/168 - 9s - 55ms/step - acc: 0.5518 - auc: 0.5745 - loss: 0.6867 - val_acc: 0.5301 - val_auc: 0.5717 - val_loss: 0.6994
+Epoch 8: early stopping
+Restoring model weights from the end of the best epoch: 1.
+--> rnn_s1: 8 epoch, 75.9 s (9.5 s/epoch), en iyi epoch 1
+
+=== rnn_s2 | parametre: 14,593 ===
+Epoch 1/50
+168/168 - 11s - 64ms/step - acc: 0.6065 - auc: 0.6462 - loss: 0.6624 - val_acc: 0.7460 - val_auc: 0.7621 - val_loss: 0.5395
+Epoch 2/50
+168/168 - 8s - 47ms/step - acc: 0.6017 - auc: 0.6357 - loss: 0.6692 - val_acc: 0.5957 - val_auc: 0.6022 - val_loss: 0.6738
+Epoch 3/50
+168/168 - 8s - 47ms/step - acc: 0.5459 - auc: 0.5499 - loss: 0.6949 - val_acc: 0.5936 - val_auc: 0.6026 - val_loss: 0.6700
+Epoch 4/50
+168/168 - 8s - 47ms/step - acc: 0.5309 - auc: 0.5465 - loss: 0.6942 - val_acc: 0.6715 - val_auc: 0.6106 - val_loss: 0.6760
+Epoch 5/50
+168/168 - 8s - 48ms/step - acc: 0.5366 - auc: 0.5327 - loss: 0.6943 - val_acc: 0.6634 - val_auc: 0.6095 - val_loss: 0.6805
+Epoch 6/50
+168/168 - 8s - 47ms/step - acc: 0.5367 - auc: 0.5384 - loss: 0.6935 - val_acc: 0.6279 - val_auc: 0.6224 - val_loss: 0.6903
+Epoch 7/50
+168/168 - 8s - 48ms/step - acc: 0.5247 - auc: 0.5307 - loss: 0.6951 - val_acc: 0.6431 - val_auc: 0.6198 - val_loss: 0.6798
+Epoch 8/50
+168/168 - 8s - 47ms/step - acc: 0.5227 - auc: 0.5301 - loss: 0.6945 - val_acc: 0.5419 - val_auc: 0.6130 - val_loss: 0.6861
+Epoch 8: early stopping
+Restoring model weights from the end of the best epoch: 1.
+--> rnn_s2: 8 epoch, 66.6 s (8.3 s/epoch), en iyi epoch 1
+
+=== lstm_s0 | parametre: 52,033 ===
+Epoch 1/50
+168/168 - 24s - 140ms/step - acc: 0.6514 - auc: 0.7107 - loss: 0.6227 - val_acc: 0.6778 - val_auc: 0.6046 - val_loss: 0.6385
+Epoch 2/50
+168/168 - 21s - 124ms/step - acc: 0.5430 - auc: 0.5676 - loss: 0.6885 - val_acc: 0.4776 - val_auc: 0.6675 - val_loss: 0.6846
+Epoch 3/50
+168/168 - 20s - 122ms/step - acc: 0.6699 - auc: 0.7165 - loss: 0.6199 - val_acc: 0.6863 - val_auc: 0.7836 - val_loss: 0.5856
+Epoch 4/50
+168/168 - 20s - 121ms/step - acc: 0.6910 - auc: 0.7369 - loss: 0.6052 - val_acc: 0.7892 - val_auc: 0.8223 - val_loss: 0.5924
+Epoch 5/50
+168/168 - 21s - 122ms/step - acc: 0.7664 - auc: 0.7957 - loss: 0.5403 - val_acc: 0.8103 - val_auc: 0.8737 - val_loss: 0.5049
+Epoch 6/50
+168/168 - 20s - 117ms/step - acc: 0.7681 - auc: 0.8048 - loss: 0.5301 - val_acc: 0.7523 - val_auc: 0.7635 - val_loss: 0.5561
+Epoch 7/50
+168/168 - 19s - 116ms/step - acc: 0.6315 - auc: 0.6248 - loss: 0.6666 - val_acc: 0.7566 - val_auc: 0.6218 - val_loss: 0.6159
+Epoch 8/50
+168/168 - 18s - 110ms/step - acc: 0.5703 - auc: 0.5620 - loss: 0.6736 - val_acc: 0.6643 - val_auc: 0.4600 - val_loss: 0.6838
+Epoch 9/50
+168/168 - 20s - 121ms/step - acc: 0.5041 - auc: 0.5008 - loss: 0.6939 - val_acc: 0.6643 - val_auc: 0.5834 - val_loss: 0.6843
+Epoch 10/50
+168/168 - 22s - 128ms/step - acc: 0.4995 - auc: 0.5015 - loss: 0.6936 - val_acc: 0.6647 - val_auc: 0.5487 - val_loss: 0.6888
+Epoch 11/50
+168/168 - 21s - 126ms/step - acc: 0.5073 - auc: 0.5053 - loss: 0.6935 - val_acc: 0.6253 - val_auc: 0.5955 - val_loss: 0.6894
+Epoch 12/50
+168/168 - 20s - 119ms/step - acc: 0.5075 - auc: 0.5074 - loss: 0.6935 - val_acc: 0.6749 - val_auc: 0.5999 - val_loss: 0.6834
+Epoch 12: early stopping
+Restoring model weights from the end of the best epoch: 5.
+--> lstm_s0: 12 epoch, 246.1 s (20.5 s/epoch), en iyi epoch 5
+
+=== lstm_s1 | parametre: 52,033 ===
+Epoch 1/50
+168/168 - 28s - 166ms/step - acc: 0.6300 - auc: 0.6930 - loss: 0.6369 - val_acc: 0.7951 - val_auc: 0.7784 - val_loss: 0.5022
+Epoch 2/50
+168/168 - 19s - 115ms/step - acc: 0.7744 - auc: 0.8166 - loss: 0.5172 - val_acc: 0.7837 - val_auc: 0.8464 - val_loss: 0.5454
+Epoch 3/50
+168/168 - 19s - 115ms/step - acc: 0.7437 - auc: 0.7986 - loss: 0.5458 - val_acc: 0.5478 - val_auc: 0.7256 - val_loss: 0.6631
+Epoch 4/50
+168/168 - 19s - 111ms/step - acc: 0.7481 - auc: 0.8018 - loss: 0.5412 - val_acc: 0.8218 - val_auc: 0.8777 - val_loss: 0.4752
+Epoch 5/50
+168/168 - 18s - 110ms/step - acc: 0.7766 - auc: 0.8107 - loss: 0.5208 - val_acc: 0.6427 - val_auc: 0.8180 - val_loss: 0.5824
+Epoch 6/50
+168/168 - 23s - 134ms/step - acc: 0.7896 - auc: 0.8351 - loss: 0.4922 - val_acc: 0.8450 - val_auc: 0.8860 - val_loss: 0.4368
+Epoch 7/50
+168/168 - 19s - 115ms/step - acc: 0.8209 - auc: 0.8611 - loss: 0.4497 - val_acc: 0.8163 - val_auc: 0.8498 - val_loss: 0.4423
+Epoch 8/50
+168/168 - 22s - 133ms/step - acc: 0.8259 - auc: 0.8784 - loss: 0.4271 - val_acc: 0.7993 - val_auc: 0.8707 - val_loss: 0.5601
+Epoch 9/50
+168/168 - 21s - 123ms/step - acc: 0.8365 - auc: 0.8828 - loss: 0.4182 - val_acc: 0.8480 - val_auc: 0.8977 - val_loss: 0.3870
+Epoch 10/50
+168/168 - 21s - 124ms/step - acc: 0.8460 - auc: 0.8978 - loss: 0.3903 - val_acc: 0.8438 - val_auc: 0.8862 - val_loss: 0.4122
+Epoch 11/50
+168/168 - 22s - 128ms/step - acc: 0.8502 - auc: 0.9055 - loss: 0.3770 - val_acc: 0.8395 - val_auc: 0.8888 - val_loss: 0.4182
+Epoch 12/50
+168/168 - 19s - 114ms/step - acc: 0.8533 - auc: 0.9085 - loss: 0.3722 - val_acc: 0.8196 - val_auc: 0.9020 - val_loss: 0.4544
+Epoch 13/50
+168/168 - 20s - 118ms/step - acc: 0.8503 - auc: 0.9082 - loss: 0.3732 - val_acc: 0.8429 - val_auc: 0.8933 - val_loss: 0.4317
+Epoch 14/50
+168/168 - 21s - 123ms/step - acc: 0.8549 - auc: 0.9170 - loss: 0.3571 - val_acc: 0.8345 - val_auc: 0.8747 - val_loss: 0.4285
+Epoch 15/50
+168/168 - 19s - 116ms/step - acc: 0.8626 - auc: 0.9176 - loss: 0.3531 - val_acc: 0.8285 - val_auc: 0.9062 - val_loss: 0.4045
+Epoch 16/50
+168/168 - 18s - 109ms/step - acc: 0.8087 - auc: 0.8782 - loss: 0.4340 - val_acc: 0.8472 - val_auc: 0.8888 - val_loss: 0.4116
+Epoch 16: early stopping
+Restoring model weights from the end of the best epoch: 9.
+--> lstm_s1: 16 epoch, 328.2 s (20.5 s/epoch), en iyi epoch 9
+
+=== lstm_s2 | parametre: 52,033 ===
+Epoch 1/50
+168/168 - 21s - 128ms/step - acc: 0.5604 - auc: 0.6052 - loss: 0.6726 - val_acc: 0.6147 - val_auc: 0.5706 - val_loss: 0.6509
+Epoch 2/50
+168/168 - 19s - 112ms/step - acc: 0.6709 - auc: 0.6930 - loss: 0.6190 - val_acc: 0.8273 - val_auc: 0.8074 - val_loss: 0.5548
+Epoch 3/50
+168/168 - 19s - 112ms/step - acc: 0.6794 - auc: 0.7142 - loss: 0.6148 - val_acc: 0.7638 - val_auc: 0.8213 - val_loss: 0.5540
+Epoch 4/50
+168/168 - 19s - 111ms/step - acc: 0.6994 - auc: 0.7125 - loss: 0.6123 - val_acc: 0.7286 - val_auc: 0.7627 - val_loss: 0.5789
+Epoch 5/50
+168/168 - 19s - 112ms/step - acc: 0.6978 - auc: 0.7043 - loss: 0.6177 - val_acc: 0.7519 - val_auc: 0.6326 - val_loss: 0.5840
+Epoch 6/50
+168/168 - 19s - 112ms/step - acc: 0.7044 - auc: 0.6979 - loss: 0.6098 - val_acc: 0.7981 - val_auc: 0.7388 - val_loss: 0.5559
+Epoch 7/50
+168/168 - 19s - 112ms/step - acc: 0.7015 - auc: 0.7068 - loss: 0.6095 - val_acc: 0.5402 - val_auc: 0.7826 - val_loss: 0.6685
+Epoch 8/50
+168/168 - 19s - 113ms/step - acc: 0.6611 - auc: 0.6943 - loss: 0.6235 - val_acc: 0.5766 - val_auc: 0.6416 - val_loss: 0.6668
+Epoch 9/50
+168/168 - 21s - 125ms/step - acc: 0.5470 - auc: 0.5863 - loss: 0.6801 - val_acc: 0.5762 - val_auc: 0.6581 - val_loss: 0.6528
+Epoch 10/50
+168/168 - 19s - 113ms/step - acc: 0.5639 - auc: 0.6070 - loss: 0.6749 - val_acc: 0.6909 - val_auc: 0.7207 - val_loss: 0.6420
+Epoch 10: early stopping
+Restoring model weights from the end of the best epoch: 3.
+--> lstm_s2: 10 epoch, 193.3 s (19.3 s/epoch), en iyi epoch 3

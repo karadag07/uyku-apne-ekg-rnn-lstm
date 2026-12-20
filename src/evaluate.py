@@ -69,11 +69,14 @@ def predict_all(cfg, data):
         for s in cfg["seeds"]:
             tag = f"{cell}_s{s}"
             cache = mtr / f"preds_{tag}.npz"
-            if cache.exists():
+            mfile = mdir / f"{tag}.keras"
+            # Önbellek yalnızca modelden yeniyse geçerli (model yeniden eğitildiyse tahmin yeniden)
+            if cache.exists() and (not mfile.exists()
+                                   or cache.stat().st_mtime > mfile.stat().st_mtime):
                 d = np.load(cache)
                 preds[tag] = {"val": d["val"], "test": d["test"]}
                 continue
-            model = keras.models.load_model(mdir / f"{tag}.keras")
+            model = keras.models.load_model(mfile)
             pv = model.predict(data["val"]["X"], batch_size=512, verbose=0).ravel()
             pt = model.predict(data["test"]["X"], batch_size=512, verbose=0).ravel()
             np.savez_compressed(cache, val=pv, test=pt)

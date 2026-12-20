@@ -64,17 +64,21 @@ def _load_records(cfg: dict, records: list[str]):
             np.array(rec), np.concatenate(minute))
 
 
-def load_splits(cfg: dict, norm: str | None = None, feat: str | None = None) -> dict:
+def load_splits(cfg: dict, norm: str | None = None, feat: str | None = None,
+                split: dict | None = None) -> dict:
     """split.json'daki bölmeyi yükler; standardize edilmiş diziler + sınıf ağırlıkları döndürür.
 
     norm: 'train' (istatistik yalnızca eğitimden) veya 'kayit' (her kayıt kendi istatistiğiyle).
           Verilmezse config'teki normalization kullanılır.
     feat: 'rr_amp' (RR + R-genliği) veya 'rr' (sadece RR). Verilmezse config'teki features.
+    split: {'train','val','test': [kayıtlar]} verilirse split.json yerine bu kullanılır (ör. CV fold'u).
     Dönüş: {'train'|'val'|'test': {'X','y','record','minute_idx'},
             'class_weight': {0: w0, 1: w1}, 'scaler': {'mean','std'}, 'split': {...}}
     """
     split_file = path(cfg["results"]["metrics_dir"]) / "split.json"
-    if split_file.exists():
+    if split is not None:
+        split = {k: list(split[k]) for k in SPLITS}
+    elif split_file.exists():
         split = json.loads(split_file.read_text(encoding="utf-8"))["records"]
     else:
         split = make_split(cfg)

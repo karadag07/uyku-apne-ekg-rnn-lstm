@@ -2,7 +2,7 @@
 
 Adımlar (her kayıt için):
   1. .qrs atış konumlarını gerçek R-tepesine kaydır (records.snap_to_peak).
-  2. RR aralığı (s) ve R-tepe genliği (|mV|) çıkar; 0.3–2.0 s dışındaki RR'leri at.
+  2. RR aralığı (s) ve R-tepe genliği (|mV|) çıkar; rr_min–rr_max (config) dışındaki RR'leri at.
   3. Kısa median filtre ile tek tük yanlış tespitleri bastır.
   4. Her etiketli dakika için ±context_min dakikalık bağlam penceresi; sığmayanı / bozuk olanı at.
   5. Pencerede iki seriyi resample_hz'e kübik spline ile yeniden örnekle -> (window_len, 2).
