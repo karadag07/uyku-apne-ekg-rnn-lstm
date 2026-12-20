@@ -213,7 +213,6 @@ Veri keşfi: `kesif_ekg_1dk.png`, `kesif_gece_kalp_hizi.png`, `kesif_model_girdi
    - Adam (lr 1e-3), binary cross-entropy, batch 64, en fazla 50 epoch.
    - EarlyStopping: val_loss izleniyor, patience 7, en iyi ağırlıklar geri yükleniyor.
    - class_weight kullanıldı; seed'ler 0, 1, 2.
-   - CPU'da RNN ~10 s/epoch, LSTM ~20 s/epoch. Toplam eğitim ~23 dk.
 5. **Değerlendirme** (`src/evaluate.py`): eşik 0.5 ve doğrulamadan Youden J eşiği. Karmaşıklık matrisleri
    3 seed'in toplamıdır; yüzdeler satır bazındadır. Tahminler önbelleğe alınır; önbellek yalnızca model
    dosyasından yeniyse kullanılır (model yeniden eğitilirse tahminler yeniden hesaplanır).
@@ -243,42 +242,6 @@ python src/sekil_saglamlik.py  # -> results/figures/saglamlik_auc_asamalar.png, 
 - Tüm ayarlar `config.yaml`'da. Yollar proje köküne göre çözülüyor.
 - Colab'da klasörü yükleyip aynı komutlar çalıştırılabilir; GPU varsa TensorFlow onu otomatik kullanır.
 - Bu sonuçların ortamı: Python 3.13.9, TensorFlow 2.22.0 (CPU), wfdb 6.3.0, scikit-learn 1.10.0.
-
-## Sınırlılıklar
-
-- **Küçük veri: 35 kişi.** Test seti yalnızca 7 kişi. Hangi kişinin teste düştüğü sonucu belirgin biçimde
-  etkiliyor (kayıt bazında doğruluk %25–83). Tek bir bölmeden çıkan sayılar geniş bir belirsizlik taşıyor.
-  5-fold CV bunu kısmen azaltıyor, ama fold'lar arası std hâlâ büyük (v1 LSTM AUC ± 0.100) ve kişiler arası
-  fark seed'ten ve RR sınırından gelen farklardan çok daha büyük.
-- **İstatistiksel güç düşük.** 10 seed aynı 7 test kişisini paylaşıyor; CV'de bağımsız kişi grubu 5. Raporlanan
-  p değerleri keşif amaçlı; çok sayıda test yapıldığı için tek tek p < 0.05 sonuçları şansla da çıkabilir.
-- **Kararsız eğitimler.** Bazı eğitimler çöküyor: 5-fold CV'de 3 s · v1 · LSTM · fold 1 · seed 2 eğitimi AUC 0.392'de
-  kaldı ve eşik 0.5'te yalnızca 1 dakikaya "apne" dedi, o da yanlış (TP = 0). Bu eğitimde F1 formülü 0/0 verdiği için
-  kayıtta tanımsız (NaN); HTML raporda F1 = 2TP/(2TP+FP+FN) tanımıyla 0 alındı (dışlansaydı o hücrenin CV F1
-  ortalaması 0.571, 0 ile 0.542). v2 LSTM'de de AUC'si 0.65'in altında kalan 5 eğitim var (2 s'de 2, 3 s'de 3).
-- **2 s seed 0–2 model dosyaları yok.** 3 s yeniden eğitimi aynı klasöre yazınca üzerlerine yazıldı (`.keras` git'te
-  tutulmuyor). Tahminleri, metrikleri ve eğitim kayıtları git etiketi `rrmax-2s`'te ve `results/`'ta tam.
-- **Neden kişiye göre bölme?** Bir kişinin ardışık dakikaları birbirine çok benzer. Dakikaları rastgele
-  karıştırsaydık model aynı kişinin komşu dakikalarını eğitimde görüp testte "hatırlardı". Sonuç
-  yapay olarak yüksek çıkardı ve modelin **yeni bir hastada** nasıl çalışacağını göstermezdi.
-- **Kişiler arası taban farkı.** Test kayıtlarının bazılarında ortalama R-genliği eğitim dağılımının çok dışında
-  (+3.5 std'ye kadar). Ek deneyde kayıt bazında normalizasyon bunu büyük ölçüde giderdi; LSTM AUC'si 0.829'a çıktı.
-  Ancak bu deney transdüktif ve sonradan tasarlandı (bkz. Ek deney).
-- **Teşhis aracı değil, tarama denemesi.** Dakika bazında %71–81 doğruluk klinik karar için yetersiz.
-  Bu çalışma, EKG'den türetilen RR dizisinin apne hakkında bilgi taşıdığını ve LSTM'in bunu RNN'den
-  iyi yakaladığını gösteren bir deneme. Klinik tanı polisomnografi ile konur.
-- **Etiketler.** Etiketler uzman tarafından dakika bazında verilmiş; `.qrs` atışları ise makine üretimi.
-  Bazı kayıtlarda (a02, a06, a12, b05) çok sayıda kaçırılmış veya yanlış atış var. Bu yüzden 2–3 s arası
-  RR'lerin gerçek bradikardi mi, kaçırılmış atım mı olduğu ayırt edilemiyor (bkz. Ek deney: RR üst sınırı 3 s).
-
-## Gelecek çalışma
-
-- ~~5-fold kişi bazlı çapraz doğrulama~~ ve kayıt bazında normalizasyonun CV ile teyidi **yapıldı** (bkz. Sağlamlık analizi).
-  Sıradaki adım: daha çok seed'li CV ve eşiğin de iç içe (nested) CV ile seçilmesi.
-- **1D-CNN + LSTM.** CNN kısa yerel örüntüleri (tek döngü), LSTM dakikalar arası ilişkiyi öğrenir.
-  Ham EKG'den öznitelik öğrenmek de denenebilir.
-- Ek öznitelikler (EDR: EKG'den türetilen solunum sinyali); `.qrs`'deki artefakt işaretlerinin (`|`) atım listesinden çıkarılması.
-- **Akıllı saat verisi.** PPG'den elde edilen nabız aralıklarıyla aynı yöntem, evde tarama için.
 
 ## Klasör yapısı
 

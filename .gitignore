@@ -24,3 +24,6 @@ results/saglamlik/**/log*.txt
 
 # Kişisel çalışma notları ve ekran görüntüleri
 notlar/
+
+# Kişisel proje raporu (yerel)
+proje_raporu.html
